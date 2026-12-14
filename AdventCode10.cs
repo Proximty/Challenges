@@ -3,7 +3,22 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-string input = File.ReadAllText("inputAC10.txt");
+string folderPath = @"c:\projecten\Challenges\CodeChallanges";
+string inputPath = Path.Combine(folderPath, "inputAC10.txt");
+
+if (!File.Exists(inputPath))
+{
+    Console.WriteLine($"Bestand niet gevonden op: {inputPath}");
+    if (Directory.Exists(folderPath))
+    {
+        Console.WriteLine("Aanwezige bestanden in deze map:");
+        foreach (var f in Directory.GetFiles(folderPath))
+            Console.WriteLine(" - " + Path.GetFileName(f));
+    }
+    return;
+}
+
+string input = File.ReadAllText(inputPath);
 long result = Solver.Solve(input);
 Console.WriteLine(result);
 
